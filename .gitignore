@@ -1,0 +1,11 @@
+# Model weights (large files)
+Qwen3-ASR-1.7B/
+Qwen3-ASR-1.7B-fp8/
+Qwen3-ASR-0.6B/
+
+# Test files
+test.wav
+
+# Temporary files
+*.pyc
+__pycache__/

@@ -1,0 +1,29 @@
+services:
+  qwen3-asr:
+    image: vllm/vllm-openai:latest
+    container_name: qwen3-asr
+    runtime: nvidia
+    environment:
+      - HF_HOME=/root/.cache/huggingface
+      - PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:64,expandable_segments:True
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./Qwen3-ASR-1.7B-fp8:/model:ro
+    command: >
+      --model /model
+      --served-model-name Qwen3-ASR
+      --max-model-len 4096
+      --gpu-memory-utilization 0.30
+      --max-num-seqs 4
+      --trust-remote-code
+      --quantization fp8
+      --kv-cache-dtype fp8
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
